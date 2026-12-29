@@ -1,0 +1,55 @@
+Checks of 5366, our code, never run on the authors' data. All numbers below come from a hand case, from values printed by Acemoglu (2024), or from made-up files; none is a result about Sub-Saharan Africa.
+Run: Tue Dec 29 14:04:35 PST 2026
+
+PASS  hand current TFP XAA: ours 1.920000, expected 1.920000
+PASS  hand consolidated TFP XAA: ours 5.190000, expected 5.190000
+PASS  hand consolidated GDP XAA: ours 10.380000, expected 10.380000
+PASS  hand current TFP XAB: ours 2.144000, expected 2.144000
+PASS  hand consolidated TFP XAB: ours 5.520000, expected 5.520000
+PASS  hand consolidated GDP XAB: ours 9.200000, expected 9.200000
+PASS  hand current TFP XAC: ours 0.360000, expected 0.360000
+PASS  hand consolidated TFP XAC: ours 4.950000, expected 4.950000
+PASS  hand consolidated GDP XAC: ours 7.071429, expected 7.071429
+PASS  hand bar current, weighted mean: ours 1.742400, expected 1.742400
+PASS  hand bar broader exposure: ours 0.094500, expected 0.094500
+PASS  hand bar faster adoption: ours 3.407100, expected 3.407100
+PASS  hand bar agricultural productivity: ours 0.096000, expected 0.096000
+PASS  hand bar consolidated TFP: ours 5.340000, expected 5.340000
+PASS  hand bar consolidated GDP: ours 9.010286, expected 9.010286
+PASS  hand bar capital accumulation: ours 3.670286, expected 3.670286
+PASS  hand median current: ours 1.920000, expected 1.920000
+PASS  hand median consolidated: ours 5.190000, expected 5.190000
+PASS  hand one-at-a-time faster adoption: ours 2.961600, expected 2.961600
+PASS  hand one-at-a-time agriculture: ours 0.038400, expected 0.038400
+PASS  hand one-at-a-time consolidated unchanged: ours 5.340000, expected 5.340000
+PASS  hand blank employment cells counted: ours 1.000000, expected 1.000000
+PASS  hand low-exposure class kept after exposure is raised: ours 6.000000, expected 6.000000
+PASS  hand occupation at the median, at_median=low: high-exposure count: ours 1.000000, expected 1.000000
+PASS  hand occupation at the median, at_median=high: high-exposure count: ours 2.000000, expected 2.000000
+PASS  Acemoglu printed values, tfp: ours 0.6624, printed 0.66 (within 4 percent and rounds to the printed digits)
+PASS  Acemoglu printed values, gdp: ours 1.1621, printed 1.16 (within 4 percent and rounds to the printed digits)
+PASS  made-up files, independent loop, largest gap over countries (current_conditions): ours 0.000000, expected 0.000000
+PASS  made-up files, independent loop, largest gap over countries (+broader_exposure+fa): ours 0.000000, expected 0.000000
+PASS  made-up files, bars add to consolidated: ours 5.588945, expected 5.588945
+PASS  made-up files, weighted mean by hand: ours 5.588945, expected 5.588945
+PASS  made-up files, one country without output is left out: ours 44.000000, expected 44.000000
+PASS  made-up files, GDP x (1 - sK) equals TFP: ours 0.000000, expected 0.000000
+all passed
+
+CAUGHT  P1 savings applied to unexposed tasks (exposure dropped): 25 test lines failed
+CAUGHT  P2 capital share left out of GDP: 7 test lines failed
+CAUGHT  P3 median and weighted average swapped: 13 test lines failed
+CAUGHT  P4 scenario changes applied twice: 16 test lines failed
+CAUGHT  P5 adoption merged on sector only (wrong key): 7 test lines failed
+CAUGHT  P6 value-added share in place of the Domar weight: 23 test lines failed
+CAUGHT  C1 GDP as TFP times (1 - sK): 7 test lines failed
+CAUGHT  C2 no-adoption rule of current conditions applied to all sectors: 20 test lines failed
+CAUGHT  C3 channel bars one at a time while the decomposition is sequential: 3 test lines failed
+CAUGHT  C4 country weights not summing to one (divided by the weight of every country): 11 test lines failed
+CAUGHT  C5 occupation at the median counted as high exposure: 3 test lines failed
+CAUGHT  C6 low-exposure sector at exposure equal to the threshold: 13 test lines failed
+CAUGHT  C7 country-wide adoption overrides the sector row: 7 test lines failed
+CAUGHT  C8 Domar weight over the GDP weight column: 19 test lines failed
+CAUGHT  C9 broader exposure reaches agriculture too: 10 test lines failed
+CAUGHT  C10 low-exposure class redone after a channel raises exposure: 1 test lines failed
+every planted error caught

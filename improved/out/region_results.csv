@@ -1,0 +1,9 @@
+measure,state,value
+tfp,current_conditions,1.228467
+gdp,current_conditions,2.504015
+tfp,+broader_exposure,1.390724
+gdp,+broader_exposure,2.822433
+tfp,+broader_exposure+faster_adoption,7.894953
+gdp,+broader_exposure+faster_adoption,15.940265
+tfp,+broader_exposure+faster_adoption+agricultural_productivity,9.817261
+gdp,+broader_exposure+faster_adoption+agricultural_productivity,19.925934

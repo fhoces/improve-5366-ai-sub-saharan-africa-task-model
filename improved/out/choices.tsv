@@ -1,0 +1,16 @@
+switch	value_used	default	options	place_in_paper	reason
+region_statistic	gdp_weighted_mean	gdp_weighted_mean	gdp_weighted_mean|median	Text p. 26 says median; Figures 10, 11 and Box Figure 3.1 (p. 11, 12, 28) say GDP-weighted average	Two figure labels against one word of the text; the bars of Figure 18 add up, as weighted means of sequential increments do
+gdp_weight_column	gdp_weight	gdp_weight	any numeric column of countries.csv	Figures 10, 11, Box Figure 3.1	Which GDP (market rates or PPP) is not stated
+decomposition	sequential	sequential	sequential|one_at_a_time	Figure 18 panel 1 (p. 26), Box Figure 3.1 (p. 28)	The channel bars add up to the consolidated scenario
+channel_order	broader_exposure,faster_adoption,agricultural_productivity	broader_exposure,faster_adoption,agricultural_productivity	any order of the three channels	Figure 18 panel 1 (p. 26)	Order of the bars
+aioe_median_weighting	unweighted	unweighted	unweighted|employment	Box 1 (p. 8)	The box says only 'the median AIOE index'
+at_median	low	low	low|high	Box 1 (p. 8)	An occupation exactly at the median AIOE (or C-AIOE) score: the box does not say on which side; with an odd number of occupation codes one code sits at the median. Our choice: low (strictly above the median is high)
+caioe_median_pool	high_exposure	high_exposure	high_exposure|all	Box 1 (p. 8)	High-exposure occupations are sorted at the median C-AIOE
+exposed_classes	both_high	both_high	both_high|high_complementarity|low_complementarity	Box 1 (p. 8), Box 2 (p. 12)	Exposure is defined by the AIOE threshold
+low_exposure_sector_threshold	0.5	0.5	number in (0, 1)	Box 1 (p. 8): 'predominantly low-exposure sectors'	Our choice: most employment in low-exposure occupations. The class is fixed under current conditions and not redone after a channel raises exposure
+low_exposure_scope	by_country	by_country	by_country|pooled	Box 1 (p. 8), p. 21	The data are by country
+no_adoption_low_exposure_baseline	True	True	True|False	p. 21: current conditions assume no adoption in low-exposure sectors	Stated
+saving_is_labor_cost	False	False	True|False	Box 2 (p. 12) task-level cost savings; p. 21 'commonly assumed saving'; footnote 4 (p. 11) follows Acemoglu (2024)	Box 2 names task-level cost savings; True multiplies by the sector labor share as Acemoglu does
+agriculture_group	agriculture	agriculture	a value of sectors.csv sector_group	section 5.C (p. 22)	Marks agriculture for the agricultural channel
+region_code	SSA	SSA	a value of countries.csv region	Figures 10, 18	The country list is not printed
+blank_employment	drop	drop	drop|zero	ILO data (Box 1, p. 8)	Blank cells carry no employment; counted in out/checks.txt

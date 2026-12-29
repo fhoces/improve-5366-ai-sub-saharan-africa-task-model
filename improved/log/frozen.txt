@@ -1,0 +1,83 @@
+Frozen note, study 5366, "Unlocking the Potential: AI in Sub-Saharan Africa" (Schindler, Tiffin, Hume and others, IMF Departmental Paper 2026/013, July 2026)
+Clock (from `date`, pasted as printed): Tue Dec 29 13:50:08 PST 2026
+Written before any code of ours existed or ran. Nothing of a result has been seen; the only numbers seen are those printed in the paper.
+
+APPROACH
+Key data private or unprinted, method described in detail. Level 4 at most: code of ours, written from the paper,
+tested on made-up files only. Mark: "our code, never run on the authors' data". As in two earlier improvements of the census where only the
+inputs of stated steps were missing.
+Search for materials published since the score (29 December 2026, 10 requests): gh search repos (2 queries) and gh search code (1): none;
+tools/datacite_search.py: 0 candidates; Zenodo API: only three commentaries by another person (known at intake); openICPSR search: server
+error 500 (not retried); IMF publication page (canonical address, fetched, 200) and its bundle manifest: the paper (PDF, markdown, JSON) and
+versions of the page only, no data or code.
+
+MAIN NUMBER AND ITS PLACE
+Main output: cumulative productivity (TFP) gain over ten years in Sub-Saharan Africa, consolidated high-adoption scenario, about 2.1 percent,
+against 0.2 percent under current conditions. Places: text p. 25 to 26 (section 5.F), Figure 18 panel 1 (p. 26: bars 0.2, 0.3, 0.8, 0.8, 2.1),
+Box Figure 3.1 (p. 28: the same bars, then capital accumulation 1.9 and consolidated GDP 4.0). Current conditions: p. 11 and Figure 10
+(0.2 TFP), GDP 0.4 (p. 11, Figure 11).
+The match rule cannot be applied: no run on the authors' data is possible (their sector values, country list and scenario settings are not
+printed). Written anyway for a future run on real inputs: within 4 percent in levels and the same direction; AND, since the number has one or two
+digits, it must round to the printed digits (2.1, 0.2, 4.0, 0.4). Both conditions hold together.
+No printed target goes into code/ or into the generator of made-up files. Printed targets live in test/ only, and only as a check of a step
+that runs on values printed in a source the paper names (Acemoglu 2024, which footnote 4, p. 11, says the paper follows).
+
+STEPS AS THE PAPER STATES THEM (what the code implements)
+1. Exposure classes (Box 1, p. 8): occupations split into low and high exposure at the median AIOE (Felten, Raj and Seamans); high-exposure
+   occupations split at the median C-AIOE (Pizzinelli and others 2023) into high complementarity and low complementarity. Occupation data: ILO.
+2. Sector exposure: the share of a sector's employment (by country) in exposed occupations ("AI Exposure_i", Box 2, p. 12).
+3. TFP (Box 2, p. 12): dlog TFP(10 years) = sum over sectors i of lambda_i x Exposure_i x AdoptionRate_i x ProductivityGains_i,
+   lambda_i = Gross Output_i / GDP (Domar weight), by country.
+4. GDP (Box 2, p. 13): dlog GDP(10 years) = dlog TFP / (1 - sK), sK the capital income share. Capital accumulation = GDP minus TFP.
+5. Current conditions (p. 14, p. 21): current adoption (Microsoft Data 2025 as proxy, footnote 5, p. 14), current task savings, static
+   exposure, and no adoption in low-exposure sectors.
+6. High-adoption scenario (section 5, p. 21 to 26): three channels, each a stated change of inputs: broader AI exposure (AI reaches sectors
+   viewed as low exposure, other than agriculture), faster adoption (adoption lifted to levels of other economies), agricultural productivity
+   (adoption extended to agriculture, larger effect there). Consolidated = all three together.
+7. Region figure: one statistic over the Sub-Saharan countries of the country results.
+
+INPUTS (none public in the form needed; each is an input file of named columns; the code stops with a clear message if one is missing)
+occupations.csv (isco08_code, aioe, caioe); employment.csv (country_iso3, sector, isco08_code, employment; blanks allowed);
+sectors.csv (sector, sector_group, task_cost_saving, labor_share); adoption.csv (country_iso3, sector, adoption_rate; blank sector = all sectors);
+output.csv (country_iso3, sector, gross_output); countries.csv (country_iso3, country_name, region, gdp, gdp_weight, capital_income_share);
+scenarios.csv (channel, sector_rule, parameter, operation, value). Public sources named by the paper: AIOE (Felten, Raj and Seamans),
+C-AIOE (Pizzinelli and others 2023), ILOSTAT employment by occupation and sector, Microsoft AI diffusion data (2025). Not printed: the
+values by sector for adoption, savings, output weights, the capital share, the scenario settings, the country list, the ILO release.
+
+CHOICES THE PAPER LEAVES OPEN (each a named switch in code/settings.py; option chosen first and why)
+- region_statistic: gdp_weighted_mean (default) | median. Text p. 26 says "median"; Figures 10 and 11 and Box Figure 3.1 (same parts) say
+  GDP-weighted average, and the bars of Figure 18 and Box Figure 3.1 add up exactly, which holds for a weighted mean of sequential increments
+  and not in general for medians. Two labels against one word: weighted mean first. No error of the authors is stated.
+- gdp_weight_column: gdp_weight (a column of countries.csv; which GDP, market rates or PPP, is not stated).
+- decomposition: sequential (default, channels added in the order of Figure 18: broader exposure, faster adoption, agricultural productivity)
+  | one_at_a_time (each channel alone against current conditions; residual reported). Reason: the bars add to the consolidated value.
+- aioe_median_weighting: unweighted (default, median over the occupation codes in occupations.csv) | employment (employment-weighted median
+  over the Sub-Saharan countries). Box 1 says only "the median AIOE index".
+- caioe_median_pool: high_exposure (default, median among high-exposure occupations, the reading of Box 1, which sorts the high-exposure
+  occupations at the median C-AIOE) | all.
+- exposed_classes: both_high (default: exposure = share in high exposure, both complementarity classes, as the AIOE threshold defines
+  exposure) | high_complementarity | low_complementarity.
+- low_exposure_sector_threshold: 0.5 (a sector is "low exposure" when its exposure share is below one half, i.e. most employment in
+  low-exposure occupations; Box 1 says such sectors are "predominantly low-exposure").
+- low_exposure_scope: by_country (default) | pooled (sector classed once over the Sub-Saharan countries).
+- no_adoption_low_exposure_baseline: true (p. 21: "no adoption in low-exposure sectors" under current conditions).
+- saving_is_labor_cost: false (default: task_cost_saving used as the task-level cost saving of Box 2) | true (multiply by the sector labor
+  share, as Acemoglu 2024 turns 27 percent labor cost savings into 14.4 percent overall; footnote 4, p. 11 says the parametrization follows him).
+- agriculture_group: "agriculture" (the value of sector_group that marks agriculture for the agricultural channel).
+- region_code: SSA (rows of countries.csv with this region; the country list is not printed).
+- blank employment cells: dropped and counted in out/checks.txt (switch blank_employment: drop | zero; same result for sums, recorded anyway).
+
+TESTS THAT MUST FAIL (planted errors, each run on a copy of code/ by test/planted.py; each must make test/run_tests.py fail)
+P1 savings applied to unexposed tasks (exposure factor dropped from the sum);
+P2 capital share left out of the GDP step;
+P3 median and weighted average swapped;
+P4 scenario changes applied twice;
+P5 wrong merge key: adoption joined on sector only, not country and sector;
+P6 wrong weight: value-added share (gross output over total gross output) in place of the Domar weight.
+Tests: a hand case with numbers computed by hand in the test; the Acemoglu (2024) printed values through our formula (0.20 x 0.23 x 0.144
+= 0.66 percent TFP, p. 2 of his paper; GDP x 1/(1 - 0.43) = 1.16 percent, p. 34 of his paper); properties on the made-up files.
+
+Added Tue Dec 29 13:54:40 PST 2026: correction of a page reference only. The Acemoglu (2024) values are on PDF pages 6 and 36 of NBER Working Paper 32487 (not "p. 2" and "p. 34" as written above). Nothing else changed.
+
+Note added at filing (29 December 2026): in this public copy, two passages were reworded for outside readers (the name of the
+approach, and a quotation of the paper now paraphrased). Nothing else differs from the note as frozen.

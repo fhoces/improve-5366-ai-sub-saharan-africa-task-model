@@ -1,0 +1,6 @@
+employment cells blank: 3883 (drop)
+median AIOE threshold: 0.2318 (unweighted)
+median C-AIOE threshold: 0.2513 (high_exposure)
+employment rows with an occupation not in occupations.csv: 0 (counted as not exposed)
+country-sector cells dropped for a missing input: 0 (none)
+countries of the region with a result: 44 (SSA)
