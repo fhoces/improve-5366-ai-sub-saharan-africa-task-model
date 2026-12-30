@@ -5,8 +5,8 @@
 | Study | Unlocking the Potential: AI in Sub-Saharan Africa |
 | Authors | Martin Schindler, Andrew J. Tiffin, Andrea Richter Hume, Kamil Dybczak, Marwa Ibrahim, Youssouf Kiendrebeogo, Jacinta Bernadette Shirakawa, Nikola Spatafora and Solo Zerbo, 2026 |
 | Version used | IMF Departmental Paper 2026/013, July 2026, https://doi.org/10.5089/9798229047821.087.a001 |
-| Census score before | 3 of 7: method described in detail (the formula of the task model, the exposure classes and the data sources are printed, and the scenarios are stated changes of its inputs); no code or data published |
-| Census score after | 4 of 7: the task model and its scenarios as code, every unprinted value an input file; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail (the formula of the task model, the exposure classes and the data sources are printed, and the scenarios are stated changes of its inputs); no code or data published |
+| Census score after | 3 of 6: the task model and its scenarios as code, every unprinted value an input file; mark "our code, never run on the authors' data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.76 dollars at API list prices: 2.82 for the searches, the code and its checks and 2.94 for the second check and this repository |
